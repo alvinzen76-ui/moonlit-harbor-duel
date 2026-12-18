@@ -1,15 +1,19 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Moonlit Harbor Duel — an offline HTML5 Canvas 2D & WebAudio tactical card duel under game/
+// (plain ES modules, zero external libraries). Players battle AI opponent Captain Vesper on a
+// moonlit pier using 24-card decks across four suits: Tide (healing, Guard, board sweep), Ember
+// (Swift strikers, direct Blast, burn spells), Gale (tempo, card draw, +2/+2 buffs), and Stone
+// (high-health Guards, Hero Armour, heavy titans). Playing any card triggers a same-suit combo
+// discount, reducing the lantern cost of the next card of that suit played in the same turn by 1
+// (down to 0). Captain Vesper plays turn-by-turn with combo-sequencing lookahead, Guard clearing,
+// trade evaluation, and lethal checks across two difficulties: Calm Tide (24 life) and Stormy Gale
+// (28 life with fiercer combo and trade play).
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// Entry packager (Node 22, standard library + vendored make.fun helper): copies game/ and
+// screenshots/ from beside this file into MAKEFUN_OUTPUT_DIR (default /output) and builds
+// dossier.json under the scorer's file, byte, path, and screenshot caps.
+//
+// Serve locally with `node serve.ts`, then open http://localhost:8080.
+// Package locally outside the grader container with:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';

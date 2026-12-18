@@ -1532,12 +1532,16 @@ function drawEndOverlay(ctx, state, ui, time) {
     ['Your Life', `${state.player.life} / ${state.player.maxLife}`, isVictory ? '#6ee7b7' : '#fca5a5'],
     ['Vesper Life', `${state.ai.life} / ${state.ai.maxLife}`, isVictory ? '#6ee7b7' : '#fb923c'],
   ];
-  const startX = LOGICAL_W / 2 - (stats.length * 136 + (stats.length - 1) * 16) / 2;
+  const boxW = 142;
+  const gap = 14;
+  const startX = LOGICAL_W / 2 - (stats.length * boxW + (stats.length - 1) * gap) / 2;
   stats.forEach(([lbl, val, col], idx) => {
-    const bx = startX + idx * 152;
-    box(ctx, bx, my + 218, 136, 84, 12, 'rgba(7,13,28,0.85)', 'rgba(148,163,184,0.28)', 1.4);
-    drawText(ctx, lbl.toUpperCase(), bx + 68, my + 242, `700 12px ${FONT_UI}`, '#94a3b8');
-    drawText(ctx, val, bx + 68, my + 274, `900 22px ${FONT_UI}`, col);
+    const bx = startX + idx * (boxW + gap);
+    const cx = bx + boxW / 2;
+    box(ctx, bx, my + 218, boxW, 84, 12, 'rgba(7,13,28,0.85)', 'rgba(148,163,184,0.28)', 1.4);
+    drawText(ctx, lbl.toUpperCase(), cx, my + 242, `700 12px ${FONT_UI}`, '#94a3b8');
+    const valSize = fitText(ctx, val, boxW - 22, 22, 13, '900');
+    drawText(ctx, val, cx, my + 274, `900 ${valSize}px ${FONT_UI}`, col);
   });
 
   drawText(ctx, `Cards played: You ${state.player.cardsPlayed}  ·  Capt. Vesper ${state.ai.cardsPlayed}`, LOGICAL_W / 2, my + 334, `700 14px ${FONT_UI}`, '#94a3b8');
